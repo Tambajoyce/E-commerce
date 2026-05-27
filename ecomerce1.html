@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buy Cheap Buy Sweet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream-light: #fffde8;
+      --cream-mid:   #fdf4c0;
+      --cream-warm:  #f5e87a;
+      --gold:        #d4a017;
+      --gold-dark:   #a07808;
+      --ink:         #1a1400;
+      --ink-soft:    #3a2e00;
+      --white:       #ffffff;
+      --red:         #e53e3e;
+      --green:       #2d7a3a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--cream-light);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* ══════════ NAV ══════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(255,253,232,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212,160,23,0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex; gap: clamp(1rem, 3vw, 2.5rem);
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--ink-soft); text-decoration: none;
+      transition: color 0.2s; cursor: pointer;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--ink);
+      color: var(--cream-light) !important;
+      padding: 0.55rem 1.4rem !important;
+      border-radius: 2px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--gold-dark) !important; color: var(--white) !important; }
+
+    /* Cart button in nav */
+    .nav-cart-btn {
+      position: relative;
+      background: none; border: 1.5px solid var(--ink);
+      padding: 0.45rem 1rem;
+      border-radius: 2px;
+      cursor: pointer;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--ink);
+      transition: all 0.2s;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .nav-cart-btn:hover { background: var(--ink); color: var(--cream-light); }
+    .cart-badge {
+      background: var(--red); color: white;
+      font-size: 0.6rem; font-weight: 700;
+      min-width: 18px; height: 18px;
+      border-radius: 100px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0 4px;
+      transition: transform 0.2s;
+    }
+    .cart-badge.bump { animation: bump 0.3s ease; }
+    @keyframes bump {
+      0%,100%{ transform: scale(1); }
+      50%{ transform: scale(1.4); }
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--ink); border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ══════════ PAGES ══════════ */
+    .page { display: none; position: relative; z-index: 1; }
+    .page.active { display: block; }
+
+    /* ══════════ HERO ══════════ */
+    .hero {
+      min-height: 100svh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 5% 4rem;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, #fdf0a0 0%, #fffde8 70%);
+      position: relative; overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 0; right: 0; height: 80px;
+      background: var(--cream-light);
+      clip-path: polygon(0 100%, 100% 0, 100% 100%);
+    }
+
+    .hero-badge {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold-dark);
+      background: rgba(212,160,23,0.12);
+      border: 1px solid rgba(212,160,23,0.35);
+      padding: 0.4rem 1.2rem; border-radius: 100px;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .cart-icon {
+      width: clamp(90px, 14vw, 140px);
+      margin-bottom: 1.8rem;
+      animation: floatCart 3.5s ease-in-out infinite, fadeUp 0.7s ease 0.1s both;
+      filter: drop-shadow(0 12px 28px rgba(180,130,0,0.18));
+    }
+
+    .hero h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.8rem, 8vw, 6.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+      animation: fadeUp 0.7s ease 0.2s both;
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      color: var(--ink-soft);
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.7s ease 0.35s both;
+    }
+
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp 0.7s ease 0.5s both;
+    }
+
+    .btn-primary {
+      background: var(--ink); color: var(--cream-light);
+      padding: 0.9rem 2.4rem; font-size: 0.8rem;
+      font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      border-radius: 3px; transition: background 0.2s, transform 0.15s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary:hover { background: var(--gold-dark); transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: transparent; color: var(--ink);
+      padding: 0.9rem 2.4rem; font-size: 0.8rem;
+      font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; border: 1.5px solid var(--ink);
+      cursor: pointer; border-radius: 3px;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { background: var(--ink); color: var(--cream-light); }
+
+    /* ══════════ STATS BAR ══════════ */
+    .stats {
+      background: var(--ink); color: var(--cream-light);
+      padding: 2.5rem 5%;
+      display: flex; justify-content: center;
+      gap: clamp(2rem, 6vw, 6rem); flex-wrap: wrap;
+    }
+
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700; color: var(--cream-warm);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.68rem; letter-spacing: 0.14em;
+      text-transform: uppercase; opacity: 0.65;
+      margin-top: 0.2rem;
+    }
+
+    /* ══════════ CATEGORIES SECTION ══════════ */
+    .section { padding: clamp(4rem, 8vw, 7rem) 5%; }
+
+    .section-tag {
+      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold-dark); font-weight: 600; margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 600; line-height: 1.1;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-desc {
+      font-size: 0.9rem; color: var(--ink-soft);
+      max-width: 520px; line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+      gap: 1.2rem;
+    }
+
+    .cat-card {
+      background: linear-gradient(135deg, #fff9d6, #fdf2a0);
+      border: 1px solid rgba(212,160,23,0.25);
+      border-radius: 6px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .cat-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(212,160,23,0.1));
+      transition: opacity 0.3s; opacity: 0;
+    }
+    .cat-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(180,130,0,0.15); border-color: var(--gold); }
+    .cat-card:hover::before { opacity: 1; }
+
+    .cat-emoji { font-size: 2.4rem; display: block; margin-bottom: 0.8rem; }
+    .cat-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .cat-count { font-size: 0.7rem; color: var(--gold-dark); letter-spacing: 0.1em; text-transform: uppercase; }
+    .cat-arrow { margin-top: 0.8rem; font-size: 0.7rem; color: var(--gold-dark); letter-spacing: 0.1em; opacity: 0; transition: opacity 0.2s, transform 0.2s; transform: translateX(-4px); }
+    .cat-card:hover .cat-arrow { opacity: 1; transform: translateX(0); }
+
+    /* ══════════ DEALS ══════════ */
+    .deals { background: #fdf9e8; }
+
+    .deals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+      gap: 1.5rem;
+    }
+
+    .deal-card {
+      background: var(--white);
+      border: 1px solid rgba(212,160,23,0.2);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .deal-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+
+    .deal-img {
+      width: 100%; height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; background: linear-gradient(135deg, #fff9d6, #faeab8);
+      position: relative;
+    }
+
+    .deal-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--red); color: white;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em;
+      padding: 0.25rem 0.6rem; border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    .deal-body { padding: 1.2rem 1.5rem 1.5rem; }
+    .deal-cat {
+      font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--gold-dark); margin-bottom: 0.4rem;
+    }
+    .deal-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 600; margin-bottom: 0.8rem; line-height: 1.3;
+    }
+    .deal-pricing { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem; }
+    .price-new {
+      font-size: 1.2rem; font-weight: 700; color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .price-old {
+      font-size: 0.9rem; text-decoration: line-through;
+      color: #999;
+    }
+
+    .add-to-cart {
+      width: 100%; padding: 0.7rem;
+      background: var(--ink); color: var(--cream-light);
+      border: none; cursor: pointer; border-radius: 3px;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .add-to-cart:hover { background: var(--gold-dark); }
+
+    /* ══════════ WHY US ══════════ */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+      gap: 2rem;
+    }
+
+    .feature {
+      padding: 2rem;
+      border-left: 3px solid var(--cream-warm);
+      transition: border-color 0.2s;
+    }
+    .feature:hover { border-color: var(--gold); }
+    .feature-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+    .feature-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;
+    }
+    .feature-text { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.8; }
+
+    /* ══════════ NEWSLETTER ══════════ */
+    .newsletter {
+      background: var(--ink); color: var(--cream-light);
+      text-align: center; padding: clamp(4rem, 8vw, 6rem) 5%;
+      position: relative; overflow: hidden;
+    }
+    .newsletter::before {
+      content: '';
+      position: absolute; top: -50%; left: -20%;
+      width: 140%; height: 200%;
+      background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(212,160,23,0.12), transparent);
+      pointer-events: none;
+    }
+    .newsletter .section-title { color: var(--cream-warm); }
+    .newsletter .section-desc { color: rgba(255,253,232,0.6); margin: 0 auto 2.5rem; }
+
+    .subscribe-form {
+      display: flex; gap: 0; max-width: 500px; margin: 0 auto;
+      border: 1px solid rgba(212,160,23,0.4); border-radius: 4px; overflow: hidden;
+    }
+    .subscribe-input {
+      flex: 1; padding: 0.9rem 1.2rem;
+      background: rgba(255,255,255,0.07);
+      border: none; color: var(--cream-light);
+      font-size: 0.85rem; outline: none;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .subscribe-input::placeholder { color: rgba(255,253,232,0.35); }
+    .subscribe-btn {
+      background: var(--gold); color: var(--ink);
+      padding: 0.9rem 1.8rem; border: none; cursor: pointer;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; font-family: 'Montserrat', sans-serif;
+      white-space: nowrap; transition: background 0.2s;
+    }
+    .subscribe-btn:hover { background: var(--cream-warm); }
+
+    /* ══════════ FOOTER ══════════ */
+    footer {
+      background: #110e00;
+      color: rgba(255,253,232,0.55);
+      padding: 3rem 5% 1.5rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    .footer-brand .nav-logo { color: var(--cream-warm); font-size: 1.6rem; display: inline-block; margin-bottom: 0.8rem; }
+    .footer-brand p { font-size: 0.82rem; line-height: 1.8; max-width: 240px; }
+    .footer-col h4 {
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em;
+      color: rgba(255,253,232,0.8); margin-bottom: 1rem; font-weight: 600;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.55rem; }
+    .footer-col ul a { font-size: 0.82rem; color: rgba(255,253,232,0.45); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--cream-warm); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,253,232,0.08);
+      padding-top: 1.2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.5rem;
+    }
+    .footer-bottom p { font-size: 0.72rem; }
+    .footer-socials { display: flex; gap: 1rem; }
+    .footer-socials a { font-size: 0.72rem; color: rgba(255,253,232,0.45); text-decoration: none; transition: color 0.2s; }
+    .footer-socials a:hover { color: var(--gold); }
+
+    /* ══════════ CATEGORY PAGE ══════════ */
+    #page-category {
+      padding-top: 90px;
+      min-height: 100vh;
+    }
+
+    .cat-page-header {
+      background: radial-gradient(ellipse 90% 60% at 50% 40%, #fdf0a0 0%, #fffde8 80%);
+      padding: 3rem 5% 2.5rem;
+      border-bottom: 1px solid rgba(212,160,23,0.2);
+      position: relative;
+    }
+
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--ink-soft); cursor: pointer; border: none; background: none;
+      margin-bottom: 1.5rem;
+      transition: color 0.2s;
+    }
+    .back-btn:hover { color: var(--gold-dark); }
+
+    .cat-page-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+    .cat-page-emoji { font-size: 2.5rem; }
+    .cat-page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 600;
+    }
+    .cat-page-subtitle { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.3rem; }
+
+    /* Filter bar */
+    .filter-bar {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+      padding: 1.2rem 5%;
+      background: var(--white);
+      border-bottom: 1px solid rgba(212,160,23,0.15);
+    }
+    .filter-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-soft); }
+    .filter-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .chip {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em;
+      padding: 0.35rem 0.9rem; border-radius: 100px;
+      border: 1px solid rgba(212,160,23,0.35);
+      cursor: pointer; transition: all 0.2s;
+      background: transparent; color: var(--ink-soft);
+    }
+    .chip.active, .chip:hover { background: var(--ink); color: var(--cream-light); border-color: var(--ink); }
+
+    /* Products grid */
+    .products-section { padding: 2rem 5%; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid rgba(212,160,23,0.2);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+      position: relative;
+    }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+
+    .product-img {
+      width: 100%; height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4.5rem;
+      background: linear-gradient(135deg, #fff9d6, #faeab8);
+      position: relative;
+    }
+    .product-discount {
+      position: absolute; top: 10px; right: 10px;
+      background: var(--red); color: white;
+      font-size: 0.6rem; font-weight: 700;
+      padding: 0.2rem 0.55rem; border-radius: 2px;
+    }
+    .product-quality-badge {
+      position: absolute; top: 10px; left: 10px;
+      font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em;
+      padding: 0.2rem 0.55rem; border-radius: 2px;
+    }
+    .badge-premium { background: var(--gold); color: var(--ink); }
+    .badge-good { background: #2d7a3a; color: white; }
+    .badge-standard { background: #555; color: white; }
+
+    .product-body { padding: 1.2rem 1.4rem 1.4rem; }
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 600; line-height: 1.3;
+      margin-bottom: 0.4rem;
+    }
+    .product-short-desc { font-size: 0.75rem; color: var(--ink-soft); line-height: 1.6; margin-bottom: 0.8rem; }
+    .product-pricing { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+    .product-price-new {
+      font-size: 1.15rem; font-weight: 700;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .product-price-old { font-size: 0.85rem; text-decoration: line-through; color: #999; }
+
+    .product-actions { display: flex; gap: 0.5rem; }
+    .btn-inspect {
+      flex: 1; padding: 0.6rem 0;
+      background: transparent; color: var(--ink);
+      border: 1.5px solid var(--ink); cursor: pointer; border-radius: 3px;
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .btn-inspect:hover { background: var(--ink); color: var(--cream-light); }
+    .btn-add-cart {
+      flex: 1.5; padding: 0.6rem 0;
+      background: var(--ink); color: var(--cream-light);
+      border: none; cursor: pointer; border-radius: 3px;
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .btn-add-cart:hover { background: var(--gold-dark); }
+    .btn-add-cart.added { background: var(--green); }
+
+    /* ══════════ PRODUCT MODAL ══════════ */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(26,20,0,0.55);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--cream-light);
+      border-radius: 10px;
+      max-width: 700px; width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: translateY(30px);
+      transition: transform 0.3s;
+      position: relative;
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+
+    .modal-img {
+      width: 100%; height: 240px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 7rem;
+      background: linear-gradient(135deg, #fff9d6, #faeab8);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      width: 36px; height: 36px;
+      background: rgba(255,253,232,0.9); border: none;
+      border-radius: 50%; cursor: pointer;
+      font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .modal-close:hover { background: var(--cream-warm); }
+
+    .modal-body { padding: 1.8rem 2rem 2rem; }
+    .modal-cat-tag {
+      font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--gold-dark); margin-bottom: 0.4rem;
+    }
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 600; margin-bottom: 0.5rem; line-height: 1.2;
+    }
+
+    .modal-pricing { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .modal-price-new {
+      font-size: 1.8rem; font-weight: 700;
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--ink);
+    }
+    .modal-price-old { font-size: 1rem; text-decoration: line-through; color: #999; }
+    .modal-discount-tag {
+      background: var(--red); color: white;
+      font-size: 0.65rem; font-weight: 700;
+      padding: 0.25rem 0.6rem; border-radius: 2px;
+    }
+
+    .modal-section-title {
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--gold-dark); font-weight: 600;
+      margin-bottom: 0.6rem; margin-top: 1.2rem;
+    }
+
+    .modal-desc { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.8; }
+
+    .quality-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.8rem; margin-top: 0.6rem;
+    }
+    .quality-item {
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      padding: 0.8rem;
+      background: rgba(212,160,23,0.06);
+      border: 1px solid rgba(212,160,23,0.15);
+      border-radius: 4px;
+    }
+    .quality-icon { font-size: 1.1rem; margin-top: 0.1rem; }
+    .quality-item-title { font-size: 0.72rem; font-weight: 600; margin-bottom: 0.1rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .quality-item-desc { font-size: 0.75rem; color: var(--ink-soft); line-height: 1.5; }
+
+    .specs-table { width: 100%; border-collapse: collapse; margin-top: 0.6rem; }
+    .specs-table tr { border-bottom: 1px solid rgba(212,160,23,0.12); }
+    .specs-table td { padding: 0.55rem 0.4rem; font-size: 0.8rem; }
+    .specs-table td:first-child { color: var(--ink-soft); font-weight: 500; width: 40%; }
+
+    .modal-footer { display: flex; gap: 0.8rem; margin-top: 1.8rem; }
+    .modal-add-cart {
+      flex: 2; padding: 0.9rem;
+      background: var(--ink); color: var(--cream-light);
+      border: none; cursor: pointer; border-radius: 3px;
+      font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      transition: background 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .modal-add-cart:hover { background: var(--gold-dark); }
+    .modal-add-cart.added { background: var(--green); }
+
+    /* ══════════ CART PAGE ══════════ */
+    #page-cart {
+      padding-top: 90px;
+      min-height: 100vh;
+      background: #fdf9e8;
+    }
+
+    .cart-header {
+      padding: 2.5rem 5% 1.5rem;
+      border-bottom: 1px solid rgba(212,160,23,0.2);
+      background: radial-gradient(ellipse 80% 50% at 50% 0%, #fdf0a0 0%, #fdf9e8 60%);
+    }
+    .cart-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 600;
+    }
+    .cart-header p { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.3rem; }
+
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 2rem;
+      padding: 2rem 5%;
+      align-items: start;
+    }
+
+    /* Cart items */
+    .cart-items-list { display: flex; flex-direction: column; gap: 1rem; }
+
+    .cart-item {
+      background: var(--white);
+      border: 1px solid rgba(212,160,23,0.2);
+      border-radius: 8px;
+      padding: 1.2rem 1.5rem;
+      display: grid;
+      grid-template-columns: 70px 1fr auto;
+      gap: 1.2rem;
+      align-items: center;
+      animation: slideIn 0.3s ease;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-16px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .cart-item-emoji {
+      width: 70px; height: 70px;
+      background: linear-gradient(135deg, #fff9d6, #faeab8);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem;
+    }
+    .cart-item-info {}
+    .cart-item-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; font-weight: 600; margin-bottom: 0.25rem;
+    }
+    .cart-item-cat { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-dark); }
+    .cart-item-price { font-size: 0.9rem; font-weight: 600; margin-top: 0.4rem; }
+
+    .cart-item-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 0.7rem; }
+    .qty-control { display: flex; align-items: center; gap: 0.5rem; }
+    .qty-btn {
+      width: 28px; height: 28px;
+      background: var(--cream-mid); border: 1px solid rgba(212,160,23,0.3);
+      border-radius: 3px; cursor: pointer;
+      font-size: 1rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s;
+    }
+    .qty-btn:hover { background: var(--cream-warm); }
+    .qty-num { font-size: 0.85rem; font-weight: 600; min-width: 20px; text-align: center; }
+    .remove-btn {
+      font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;
+      color: #cc3333; cursor: pointer; border: none; background: none;
+      font-weight: 600; transition: color 0.2s;
+    }
+    .remove-btn:hover { color: var(--red); }
+
+    .cart-empty {
+      text-align: center; padding: 5rem 2rem;
+      grid-column: 1 / -1;
+    }
+    .cart-empty-emoji { font-size: 4rem; margin-bottom: 1rem; }
+    .cart-empty h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; margin-bottom: 0.5rem;
+    }
+    .cart-empty p { font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 1.5rem; }
+
+    /* Order summary */
+    .order-summary {
+      background: var(--white);
+      border: 1px solid rgba(212,160,23,0.2);
+      border-radius: 8px;
+      padding: 1.5rem;
+      position: sticky; top: 100px;
+    }
+    .order-summary h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 600; margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(212,160,23,0.2);
+    }
+    .summary-row {
+      display: flex; justify-content: space-between;
+      font-size: 0.82rem; margin-bottom: 0.6rem; color: var(--ink-soft);
+    }
+    .summary-row.total {
+      font-size: 1rem; font-weight: 700; color: var(--ink);
+      margin-top: 0.8rem; padding-top: 0.8rem;
+      border-top: 1px solid rgba(212,160,23,0.2);
+    }
+    .checkout-btn {
+      width: 100%; margin-top: 1.2rem;
+      padding: 1rem;
+      background: var(--ink); color: var(--cream-light);
+      border: none; cursor: pointer; border-radius: 3px;
+      font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .checkout-btn:hover { background: var(--gold-dark); }
+    .checkout-btn:disabled { background: #aaa; cursor: not-allowed; }
+    .continue-btn {
+      width: 100%; margin-top: 0.7rem;
+      padding: 0.75rem;
+      background: transparent; color: var(--ink);
+      border: 1.5px solid rgba(212,160,23,0.4); cursor: pointer; border-radius: 3px;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .continue-btn:hover { border-color: var(--ink); }
+    .secure-badges {
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      margin-top: 1rem; font-size: 0.7rem; color: var(--ink-soft);
+    }
+
+    /* ══════════ ANIMATIONS ══════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatCart {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+
+    /* ══════════ MOBILE NAV ══════════ */
+    @media (max-width: 700px) {
+      .hamburger { display: flex; }
+      .nav-links {
+        position: fixed; top: 0; right: -100%; bottom: 0;
+        width: 70%; max-width: 300px;
+        background: var(--cream-light);
+        flex-direction: column; justify-content: center;
+        padding: 3rem 2rem;
+        gap: 2rem;
+        transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+        box-shadow: -8px 0 40px rgba(0,0,0,0.12);
+        z-index: 200;
+      }
+      .nav-links.open { right: 0; }
+      .nav-links a { font-size: 1rem; }
+      .nav-cta { padding: 0.8rem 1.6rem !important; }
+      .cart-layout { grid-template-columns: 1fr; }
+      .order-summary { position: static; }
+      .quality-grid { grid-template-columns: 1fr; }
+      .cart-item { grid-template-columns: 60px 1fr auto; }
+    }
+
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 500px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-brand { grid-column: auto; }
+      .subscribe-form { flex-direction: column; border-radius: 4px; }
+      .subscribe-input { border-bottom: 1px solid rgba(212,160,23,0.3); }
+      .modal-footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo" onclick="showPage('home'); return false;">BuyCheap</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a onclick="showPage('home'); scrollToSection('categories');">Shop</a></li>
+      <li><a onclick="showPage('home'); scrollToSection('deals');">Deals</a></li>
+      <li><a onclick="showPage('home'); scrollToSection('features');">About</a></li>
+      <li><a onclick="showPage('home'); scrollToSection('newsletter');" class="nav-cta">Get Offers</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:0.8rem;">
+      <button class="nav-cart-btn" onclick="showPage('cart')">
+        🛒 Cart
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════ HOME PAGE ═══════════ -->
+  <div id="page-home" class="page active">
+
+    <!-- HERO -->
+    <section class="hero">
+      <span class="hero-badge">✦ Your Smart Shopping Destination ✦</span>
+      <svg class="cart-icon" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 4H18L28 52H76L86 20H28" stroke="#1a1400" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="38" y="28" width="10" height="14" rx="1" fill="#1a1400"/>
+        <rect x="54" y="28" width="10" height="14" rx="1" fill="#1a1400"/>
+        <rect x="38" y="14" width="10" height="10" rx="1" fill="#1a1400"/>
+        <rect x="54" y="14" width="10" height="10" rx="1" fill="#1a1400"/>
+        <circle cx="36" cy="66" r="8" fill="#1a1400"/>
+        <circle cx="68" cy="66" r="8" fill="#1a1400"/>
+      </svg>
+      <h1>Buy cheap,<br/>buy sweet.</h1>
+      <p class="hero-sub">Premium finds at prices that feel like a steal — in FCFA.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('home'); scrollToSection('deals');">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM7.88 14H17l2.11-4.22c.3-.6-.14-1.28-.82-1.28H5.21L4.27 5H1v2h2l3.6 7.59L5.25 17c-.16.28-.25.61-.25.95C5 19.1 5.9 20 7 20h12v-2H7.42c-.13 0-.25-.11-.25-.25l.03-.12.55-1.13z"/></svg>
+          Shop Now
+        </button>
+        <button class="btn-secondary" onclick="scrollToSection('categories')">Browse Categories</button>
+      </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats">
+      <div class="stat-item"><span class="stat-number">50K+</span><div class="stat-label">Products</div></div>
+      <div class="stat-item"><span class="stat-number">200K</span><div class="stat-label">Happy Shoppers</div></div>
+      <div class="stat-item"><span class="stat-number">70%</span><div class="stat-label">Max Savings</div></div>
+      <div class="stat-item"><span class="stat-number">24/7</span><div class="stat-label">Support</div></div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <section class="section" id="categories">
+      <p class="section-tag">Explore</p>
+      <h2 class="section-title">Shop by Category</h2>
+      <p class="section-desc">From everyday essentials to indulgent treats — all at prices that make your wallet smile.</p>
+      <div class="categories-grid">
+        <div class="cat-card" onclick="openCategory('fashion')">
+          <span class="cat-emoji">👗</span>
+          <div class="cat-name">Fashion</div>
+          <div class="cat-count">12,400+ items</div>
+          <div class="cat-arrow">Browse →</div>
+        </div>
+        <div class="cat-card" onclick="openCategory('electronics')">
+          <span class="cat-emoji">📱</span>
+          <div class="cat-name">Electronics</div>
+          <div class="cat-count">8,200+ items</div>
+          <div class="cat-arrow">Browse →</div>
+        </div>
+        <div class="cat-card" onclick="openCategory('home')">
+          <span class="cat-emoji">🏠</span>
+          <div class="cat-name">Home & Living</div>
+          <div class="cat-count">9,500+ items</div>
+          <div class="cat-arrow">Browse →</div>
+        </div>
+        <div class="cat-card" onclick="openCategory('beauty')">
+          <span class="cat-emoji">💄</span>
+          <div class="cat-name">Beauty</div>
+          <div class="cat-count">5,700+ items</div>
+          <div class="cat-arrow">Browse →</div>
+        </div>
+        <div class="cat-card" onclick="openCategory('groceries')">
+          <span class="cat-emoji">🍎</span>
+          <div class="cat-name">Groceries</div>
+          <div class="cat-count">3,100+ items</div>
+          <div class="cat-arrow">Browse →</div>
+        </div>
+        <div class="cat-card" onclick="openCategory('sports')">
+          <span class="cat-emoji">🏋️</span>
+          <div class="cat-name">Sports</div>
+          <div class="cat-count">4,800+ items</div>
+          <div class="cat-arrow">Browse →</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEALS -->
+    <section class="section deals" id="deals">
+      <p class="section-tag">Today's Picks</p>
+      <h2 class="section-title">Hot Deals</h2>
+      <p class="section-desc">Flash deals updated daily. Grab them before they're gone.</p>
+      <div class="deals-grid" id="hotDeals"></div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="section" id="features">
+      <p class="section-tag">Why Us</p>
+      <h2 class="section-title">Shopping, reimagined.</h2>
+      <p class="section-desc">We've stripped away complexity so you get more of what matters — value, variety, and joy.</p>
+      <div class="features-grid">
+        <div class="feature">
+          <span class="feature-icon">💸</span>
+          <div class="feature-title">Guaranteed Best Prices</div>
+          <p class="feature-text">We price-match across thousands of suppliers so you never overpay. Buy cheap, always.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🚀</span>
+          <div class="feature-title">Fast & Free Delivery</div>
+          <p class="feature-text">Orders over 9,000 FCFA ship free. Most arrive within 3–5 business days right to your door.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🔒</span>
+          <div class="feature-title">Secure Checkout</div>
+          <p class="feature-text">256-bit encryption, multiple payment options, and a 100% buyer protection guarantee.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">↩️</span>
+          <div class="feature-title">Easy Returns</div>
+          <p class="feature-text">Not happy? Return anything within 30 days. No questions, no hassle, no drama.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter" id="newsletter">
+      <p class="section-tag" style="color: var(--gold);">Stay in the Loop</p>
+      <h2 class="section-title">Get deals before<br/>everyone else.</h2>
+      <p class="section-desc">Join 200K+ smart shoppers. We send deals — not spam.</p>
+      <div class="subscribe-form">
+        <input type="email" class="subscribe-input" placeholder="Your email address" />
+        <button class="subscribe-btn">Subscribe</button>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">BuyCheap</a>
+          <p>Buy cheap, buy sweet. Your daily destination for incredible deals on everything you love.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#">New Arrivals</a></li>
+            <li><a href="#">Flash Deals</a></li>
+            <li><a href="#">Categories</a></li>
+            <li><a href="#">Brands</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#">Track Order</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 BuyCheap. All rights reserved. Prices in FCFA.</p>
+        <div class="footer-socials">
+          <a href="#">Instagram</a>
+          <a href="#">Twitter</a>
+          <a href="#">Facebook</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════ CATEGORY PAGE ═══════════ -->
+  <div id="page-category" class="page">
+    <div class="cat-page-header">
+      <button class="back-btn" onclick="showPage('home')">
+        ← Back to Home
+      </button>
+      <div class="cat-page-meta">
+        <span class="cat-page-emoji" id="catPageEmoji">👗</span>
+        <div>
+          <h1 class="cat-page-title" id="catPageTitle">Fashion</h1>
+          <p class="cat-page-subtitle" id="catPageSubtitle">Discover the best deals in Fashion</p>
+        </div>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <span class="filter-label">Filter:</span>
+      <div class="filter-chips">
+        <button class="chip active" onclick="filterProducts('all', this)">All</button>
+        <button class="chip" onclick="filterProducts('premium', this)">Premium</button>
+        <button class="chip" onclick="filterProducts('good', this)">Good Value</button>
+        <button class="chip" onclick="filterProducts('standard', this)">Standard</button>
+      </div>
+    </div>
+    <div class="products-section">
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ CART PAGE ═══════════ -->
+  <div id="page-cart" class="page">
+    <div class="cart-header">
+      <button class="back-btn" onclick="showPage('home')">← Continue Shopping</button>
+      <h1>Your Cart 🛒</h1>
+      <p id="cartItemCount">0 items in your cart</p>
+    </div>
+    <div class="cart-layout">
+      <div>
+        <div class="cart-items-list" id="cartItemsList"></div>
+      </div>
+      <div class="order-summary">
+        <h3>Order Summary</h3>
+        <div class="summary-row"><span>Subtotal</span><span id="summarySubtotal">0 FCFA</span></div>
+        <div class="summary-row"><span>Delivery</span><span id="summaryDelivery">—</span></div>
+        <div class="summary-row"><span>Discount</span><span id="summaryDiscount" style="color:var(--green)">—</span></div>
+        <div class="summary-row total"><span>Total</span><span id="summaryTotal">0 FCFA</span></div>
+        <button class="checkout-btn" id="checkoutBtn" onclick="handleCheckout()">Proceed to Checkout</button>
+        <button class="continue-btn" onclick="showPage('home')">← Keep Shopping</button>
+        <div class="secure-badges">🔒 Secure checkout · 100% protected
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ PRODUCT INSPECT MODAL ═══════════ -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="productModal">
+      <div class="modal-img" id="modalImg">
+        <button class="modal-close" onclick="closeModalBtn()">✕</button>
+        <span id="modalEmoji" style="font-size:7rem">👗</span>
+        <span class="deal-badge" id="modalDiscount"></span>
+      </div>
+      <div class="modal-body">
+        <div class="modal-cat-tag" id="modalCat"></div>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <div class="modal-pricing">
+          <span class="modal-price-new" id="modalPriceNew"></span>
+          <span class="modal-price-old" id="modalPriceOld"></span>
+          <span class="modal-discount-tag" id="modalDiscountTag"></span>
+        </div>
+
+        <div class="modal-section-title">About this product</div>
+        <p class="modal-desc" id="modalDesc"></p>
+
+        <div class="modal-section-title">Quality & Details</div>
+        <div class="quality-grid" id="modalQualityGrid"></div>
+
+        <div class="modal-section-title">Specifications</div>
+        <table class="specs-table" id="modalSpecs"></table>
+
+        <div class="modal-footer">
+          <button class="modal-add-cart" id="modalAddCart" onclick="addToCartFromModal()">
+            🛒 Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ══════════ DATA ══════════
+    const CATEGORIES = {
+      fashion: {
+        emoji: '👗', name: 'Fashion', subtitle: 'Threads that turn heads — at prices that don\'t break the bank.',
+        products: [
+          { id:'f1', emoji:'👗', name:'Ankara Print Maxi Dress', desc:'Vibrant wax-print maxi dress with wide sleeves and wrap silhouette. Machine washable 100% cotton.',
+            price:14500, oldPrice:28000, quality:'premium', discount:48,
+            fullDesc:'A celebration of West African textile heritage. Each dress features hand-stamped wax-print cotton in a bold geometric pattern. The relaxed wrap silhouette flatters all body types, while the wide flutter sleeves add an elegant touch. Fully lined, machine washable on a gentle cycle.',
+            qualities:[{icon:'🧵',title:'Material',desc:'100% wax-print cotton, fully lined'},{icon:'🎨',title:'Colour-fast',desc:'Triple-dyed for rich, lasting colour'},{icon:'🧼',title:'Care',desc:'Machine wash cold, tumble dry low'},{icon:'✂️',title:'Cut',desc:'Wrap silhouette, inclusive sizing XS–3XL'}],
+            specs:[['Origin','Made in Cameroon'],['Fabric','100% Cotton Wax'],['Sizes','XS · S · M · L · XL · 2XL · 3XL'],['Colour options','12 prints available'],['Season','All seasons']]
+          },
+          { id:'f2', emoji:'👟', name:'Classic Low-Top Sneakers', desc:'Timeless canvas sneaker with cushioned insole. Perfect for daily wear.',
+            price:18900, oldPrice:35000, quality:'good', discount:46,
+            fullDesc:'Inspired by vintage court styles, these canvas low-tops pair easily with anything. The vulcanised rubber sole provides excellent grip on all surfaces, while the extra-cushioned insole keeps you comfortable from morning to evening.',
+            qualities:[{icon:'👟',title:'Sole',desc:'Vulcanised rubber, non-slip grip'},{icon:'🛡️',title:'Durability',desc:'Reinforced toe cap and heel'},{icon:'🌬️',title:'Breathability',desc:'Perforated canvas upper'},{icon:'📦',title:'Insole',desc:'Removable memory foam insole'}],
+            specs:[['Upper','Canvas 600D'],[    'Sole','Vulcanised rubber'],['Sizes','36–46'],['Colours','White, Black, Navy, Khaki'],['Warranty','6 months sole guarantee']]
+          },
+          { id:'f3', emoji:'👔', name:'Slim-Fit Linen Shirt', desc:'Breathable linen-blend shirt ideal for the tropics. Wrinkle-resistant finish.',
+            price:9800, oldPrice:18500, quality:'good', discount:47,
+            fullDesc:'Cut from a premium linen-cotton blend that stays cool even in Yaoundé\'s humid afternoons. The slim fit has enough room for comfortable movement, and the easy-iron finish means you\'re always looking sharp with minimal effort.',
+            qualities:[{icon:'💨',title:'Breathability',desc:'Open weave keeps air flowing'},{icon:'🌡️',title:'Heat control',desc:'Linen wicks moisture fast'},{icon:'🔲',title:'Finish',desc:'Wrinkle-resistant, easy iron'},{icon:'✂️',title:'Fit',desc:'Slim fit with stretch panel'}],
+            specs:[['Fabric','55% Linen, 45% Cotton'],['Sizes','S · M · L · XL · 2XL'],['Colours','White, Sky Blue, Ecru, Olive'],['Collar','Classic spread'],['Care','Machine wash 30°C']]
+          },
+          { id:'f4', emoji:'👜', name:'Woven Market Tote Bag', desc:'Sturdy hand-woven tote with reinforced straps. Locally crafted.',
+            price:6500, oldPrice:12000, quality:'standard', discount:46,
+            fullDesc:'Handwoven by artisans in the West Region, this spacious tote is built to last. The double-stitch reinforced straps can carry up to 15 kg, making it perfect for market trips or beach days. Each piece has slight natural variations — a mark of authentic craftsmanship.',
+            qualities:[{icon:'🤝',title:'Artisan made',desc:'Supports local weavers'},{icon:'💪',title:'Capacity',desc:'Holds up to 15 kg comfortably'},{icon:'🌿',title:'Eco-friendly',desc:'Natural fibres, no synthetics'},{icon:'🎨',title:'Unique',desc:'Each piece slightly different'}],
+            specs:[['Material','Raffia palm fibre'],['Dimensions','45 × 38 × 12 cm'],['Handle drop','28 cm'],['Lining','Cotton canvas'],['Origin','West Region, Cameroon']]
+          },
+          { id:'f5', emoji:'🧢', name:'Embroidered Baseball Cap', desc:'Adjustable cap with handmade embroidery. One size fits all.',
+            price:4200, oldPrice:7500, quality:'standard', discount:44,
+            fullDesc:'A classic 6-panel baseball cap elevated with hand-embroidered designs by Cameroonian artists. The adjustable back strap fits most head sizes, and the breathable mesh panel keeps your head cool in the sun.',
+            qualities:[{icon:'☀️',title:'UV protection',desc:'UPF 40+ fabric protection'},{icon:'🌬️',title:'Mesh panel',desc:'Back panel ventilation'},{icon:'🎨',title:'Embroidery',desc:'Handmade, vibrant stitching'},{icon:'🔧',title:'Adjustable',desc:'Hook & loop strap, 54–62 cm'}],
+            specs:[['Front','100% Cotton twill'],['Back panel','Polyester mesh'],['Closure','Hook & loop'],['Brim','Pre-curved, 7 cm'],['UPF rating','40+']]
+          },
+          { id:'f6', emoji:'🧣', name:'Kente-Inspired Silk Scarf', desc:'Lightweight silk scarf with geometric Kente-inspired print. Multi-use.',
+            price:8300, oldPrice:15000, quality:'premium', discount:45,
+            fullDesc:'A versatile accessory crafted from a silk-satin blend that drapes beautifully. The Kente-inspired geometric print celebrates Pan-African textile traditions in a wearable, everyday format. Wear it as a neck scarf, head wrap, or belt.',
+            qualities:[{icon:'✨',title:'Sheen',desc:'Silk-satin blend with natural lustre'},{icon:'🎭',title:'Versatility',desc:'Wear 6+ different ways'},{icon:'🌍',title:'Heritage',desc:'Inspired by Kente tradition'},{icon:'🧼',title:'Care',desc:'Hand wash cold or dry clean'}],
+            specs:[['Fabric','70% Silk, 30% Satin'],['Dimensions','180 × 45 cm'],['Weight','38 gsm lightweight'],['Print','Digital pigment ink'],['Edges','Hand-rolled']]
+          },
+        ]
+      },
+      electronics: {
+        emoji: '📱', name: 'Electronics', subtitle: 'Gadgets that work harder, at prices that work for you.',
+        products: [
+          { id:'e1', emoji:'🎧', name:'Wireless Noise-Cancelling Headphones', desc:'40hr battery, active noise cancellation, foldable design. Studio-quality sound.',
+            price:17500, oldPrice:35000, quality:'premium', discount:50,
+            fullDesc:'Professional-grade active noise cancellation with up to 40 hours of battery life on a single charge. The adaptive EQ automatically tunes the audio to the shape of your ear. Foldable design fits easily into a carry bag, and the USB-C fast charging gives you 3 hours of play from 10 minutes of charge.',
+            qualities:[{icon:'🔇',title:'ANC',desc:'Active noise cancellation up to -35 dB'},{icon:'🔋',title:'Battery',desc:'40 hrs playback, 10 min = 3 hrs'},{icon:'🎚️',title:'Audio',desc:'40 mm drivers, adaptive EQ'},{icon:'📱',title:'Connectivity',desc:'Bluetooth 5.3, multi-point pairing'}],
+            specs:[['Driver','40 mm dynamic'],['Frequency','20 Hz – 20 kHz'],['Battery','800 mAh, 40 hr playback'],['Charge','USB-C, 60 min full charge'],['Weight','248 g'],['Warranty','1 year']]
+          },
+          { id:'e2', emoji:'📱', name:'Android Smartphone 6.5"', desc:'6.5" FHD+ display, 5000 mAh battery, 48 MP triple camera.',
+            price:89000, oldPrice:160000, quality:'good', discount:44,
+            fullDesc:'A full-featured Android phone with a large 6.5-inch FHD+ display, triple camera system led by a 48 MP main sensor, and a 5000 mAh battery that easily lasts two days. 4G LTE connectivity, 128 GB internal storage with expandable MicroSD support.',
+            qualities:[{icon:'📸',title:'Camera',desc:'48 MP + 8 MP ultra-wide + 2 MP macro'},{icon:'🔋',title:'Battery',desc:'5000 mAh, 33W fast charge'},{icon:'📺',title:'Display',desc:'6.5" FHD+ 90Hz IPS'},{icon:'💾',title:'Storage',desc:'128 GB + expandable MicroSD'}],
+            specs:[['OS','Android 14'],['Processor','Octa-core 2.0 GHz'],['RAM','6 GB'],['Storage','128 GB + MicroSD up to 1 TB'],['Network','4G LTE, dual SIM'],['Warranty','1 year']]
+          },
+          { id:'e3', emoji:'💻', name:'14" HD Laptop', desc:'Intel Core i5, 8 GB RAM, 256 GB SSD, backlit keyboard.',
+            price:195000, oldPrice:340000, quality:'premium', discount:43,
+            fullDesc:'A slim and responsive laptop built for productivity. The 14-inch HD display offers accurate colours and comfortable brightness for long work sessions. The Intel Core i5 processor handles multitasking smoothly, and the 256 GB SSD boots the system in under 12 seconds.',
+            qualities:[{icon:'⚡',title:'Speed',desc:'SSD boots in under 12 seconds'},{icon:'🖥️',title:'Display',desc:'14" HD anti-glare IPS'},{icon:'🔋',title:'Battery',desc:'Up to 8 hrs on a single charge'},{icon:'🌡️',title:'Cooling',desc:'Dual-fan thermal management'}],
+            specs:[['CPU','Intel Core i5-1235U'],['RAM','8 GB DDR4'],['Storage','256 GB NVMe SSD'],['Display','14" HD 1366×768 IPS'],['OS','Windows 11 Home'],['Warranty','1 year parts & labour']]
+          },
+          { id:'e4', emoji:'🔌', name:'4-Port USB-C Hub', desc:'4K HDMI, 100W PD, 3× USB-A 3.0. Plug and play, no drivers.',
+            price:7800, oldPrice:14000, quality:'good', discount:44,
+            fullDesc:'Transform your laptop into a workstation with this compact USB-C hub. One cable adds a 4K HDMI port, 100W Power Delivery passthrough, and three USB-A 3.0 ports at 5 Gbps. Aluminium shell dissipates heat efficiently. Plug and play — no drivers needed on Windows, macOS, or Linux.',
+            qualities:[{icon:'🖥️',title:'4K output',desc:'HDMI up to 3840×2160 @ 60 Hz'},{icon:'⚡',title:'Charging',desc:'100W Power Delivery passthrough'},{icon:'🌡️',title:'Build',desc:'Aluminium alloy heat dissipation'},{icon:'🔌',title:'Compatibility',desc:'Windows, macOS, Linux, iPad Pro'}],
+            specs:[['Connection','USB-C 3.1 Gen 2'],['HDMI','4K @ 60 Hz'],['USB-A ports','3× USB 3.0 (5 Gbps)'],['PD','100W passthrough'],['Cable length','20 cm attached'],['Material','Aluminium alloy']]
+          },
+          { id:'e5', emoji:'🔋', name:'20,000 mAh Power Bank', desc:'Dual USB-A + USB-C PD, LED indicator, airline safe.',
+            price:12500, oldPrice:22000, quality:'good', discount:43,
+            fullDesc:'A high-capacity power bank that can fully charge most smartphones 4–5 times. The USB-C PD port delivers 18W fast charging, while dual USB-A ports allow simultaneous charging of two devices. The battery cells are airline-certified, making it your perfect travel companion.',
+            qualities:[{icon:'🔋',title:'Capacity',desc:'20,000 mAh, charges phone 4-5×'},{icon:'⚡',title:'Fast charge',desc:'18W USB-C PD output'},{icon:'✈️',title:'Travel ready',desc:'IATA airline certified'},{icon:'💡',title:'Indicator',desc:'LED battery level display'}],
+            specs:[['Capacity','20,000 mAh / 74 Wh'],['Input','USB-C 18W + Micro-USB 10W'],['Output 1','USB-C PD 18W'],['Output 2-3','2× USB-A 12W each'],['Weight','365 g'],['Certifications','CE, FCC, RoHS']]
+          },
+          { id:'e6', emoji:'🖨️', name:'Wireless Inkjet Printer', desc:'Print, scan, copy. Wi-Fi, mobile print, 4800 DPI.',
+            price:42000, oldPrice:75000, quality:'standard', discount:44,
+            fullDesc:'A compact all-in-one printer with Wi-Fi connectivity for printing directly from your smartphone. The 4800 DPI print resolution produces sharp text documents and quality photos. Ink cartridges are widely available locally, and the scanner glass handles A4 documents.',
+            qualities:[{icon:'📶',title:'Wireless',desc:'Wi-Fi & USB connectivity'},{icon:'🖼️',title:'Resolution',desc:'4800 × 1200 DPI photo quality'},{icon:'📄',title:'Functions',desc:'Print, scan, copy'},{icon:'📱',title:'Mobile',desc:'iOS & Android app support'}],
+            specs:[['Print speed','10 ppm colour, 15 ppm B&W'],['Resolution','4800 × 1200 DPI'],['Paper sizes','A4, A5, Letter, Photo 4×6'],['Connectivity','Wi-Fi, USB 2.0'],['Ink system','4-colour CMYK'],['Warranty','1 year']]
+          },
+        ]
+      },
+      home: {
+        emoji: '🏠', name: 'Home & Living', subtitle: 'Turn your space into a sanctuary without spending a fortune.',
+        products: [
+          { id:'h1', emoji:'🕯️', name:'Luxury Scented Candle Set (3-pack)', desc:'Hand-poured soy wax, 50 hr burn time each. Vanilla, Citrus, and Oud fragrances.',
+            price:7300, oldPrice:13500, quality:'premium', discount:46,
+            fullDesc:'Three hand-poured candles in a gift-ready box. Each candle uses natural soy wax and a cotton wick for a clean, soot-free burn. The fragrance oils are skin-safe and long-lasting — you\'ll smell them from across the room. Burns for 50 hours each.',
+            qualities:[{icon:'🌱',title:'Natural soy wax',desc:'Clean burn, no paraffin'},{icon:'🧵',title:'Cotton wick',desc:'Soot-free, self-trimming'},{icon:'🕐',title:'Burn time',desc:'50 hours per candle'},{icon:'🎁',title:'Gift ready',desc:'Comes in a beautiful gift box'}],
+            specs:[['Wax','Natural soy wax'],['Wick','100% cotton, pre-waxed'],['Volume','240 ml per candle'],['Burn time','50 hrs each'],['Fragrances','Vanilla, Citrus, Oud'],['Container','Reusable glass jar']]
+          },
+          { id:'h2', emoji:'🛏️', name:'Egyptian Cotton Bedsheet Set', desc:'1000 thread-count, King size, 4-piece set. Hotel-grade softness.',
+            price:29500, oldPrice:55000, quality:'premium', discount:46,
+            fullDesc:'Sleep like royalty. These 1000 thread-count Egyptian cotton sheets are the same standard used in 5-star hotels. The sateen weave creates a silky, cool-to-the-touch feel that gets softer with every wash. Includes flat sheet, fitted sheet, and two pillowcases.',
+            qualities:[{icon:'🛌',title:'Thread count',desc:'1000 TC hotel-grade softness'},{icon:'💧',title:'Moisture wicking',desc:'Keeps you cool all night'},{icon:'🔄',title:'Gets softer',desc:'Improves with every wash'},{icon:'✅',title:'Certified',desc:'OEKO-TEX® standard 100'}],
+            specs:[['Material','100% Egyptian cotton'],['Thread count','1000 TC sateen weave'],['Set includes','Flat + fitted + 2 pillowcases'],['Size','King (180 × 200 cm)'],['Care','Machine wash 40°C'],['Certification','OEKO-TEX® 100']]
+          },
+          { id:'h3', emoji:'🌿', name:'Indoor Plant Pot Set (5-pack)', desc:'Minimalist ceramic pots with drainage holes and saucers. 5 sizes.',
+            price:11200, oldPrice:20000, quality:'good', discount:44,
+            fullDesc:'Five graduated ceramic pots in a matte white finish, perfect for creating a lush indoor garden. Each pot has a drainage hole and comes with a matching saucer to protect your surfaces. Dishwasher safe. The minimalist design complements any interior style.',
+            qualities:[{icon:'🌊',title:'Drainage',desc:'Drainage hole + saucer included'},{icon:'🏺',title:'Material',desc:'High-fired ceramic, chip-resistant'},{icon:'🎨',title:'Finish',desc:'Matte white, scratch-resistant'},{icon:'🧽',title:'Easy clean',desc:'Dishwasher safe'}],
+            specs:[['Material','High-fired ceramic'],['Sizes','8 · 10 · 13 · 16 · 20 cm diameter'],['Finish','Matte white glaze'],['Drainage','Yes, with saucer'],['Weight','0.8–2.1 kg per pot'],['Dishwasher safe','Yes']]
+          },
+          { id:'h4', emoji:'💡', name:'Smart LED Bulb (4-pack)', desc:'16M colours, app-controlled, 10W = 80W brightness. Works offline.',
+            price:9800, oldPrice:18000, quality:'good', discount:46,
+            fullDesc:'Transform any room with 16 million colours and adjustable white temperature from warm 2700K to cool 6500K. Control via app or manual switch — no hub required. Each bulb lasts 25,000 hours and uses 80% less energy than a traditional bulb. Works even without Wi-Fi.',
+            qualities:[{icon:'🎨',title:'16M colours',desc:'Full RGB + warm to cool white'},{icon:'⚡',title:'Energy saving',desc:'10W = 80W equivalent'},{icon:'📱',title:'App control',desc:'iOS & Android, no hub needed'},{icon:'💡',title:'Lifespan',desc:'25,000 hours rated life'}],
+            specs:[['Power','10 W (80 W equivalent)'],['Lumens','800 lm'],['Colour temp','2700K – 6500K + RGB'],['Base','E27 universal'],['Lifespan','25,000 hours'],['Connectivity','Wi-Fi 2.4 GHz']]
+          },
+          { id:'h5', emoji:'🍳', name:'Granite Non-Stick Frying Pan', desc:'28 cm granite-coated pan, induction-compatible, PFOA-free.',
+            price:13500, oldPrice:25000, quality:'good', discount:46,
+            fullDesc:'A professional-grade frying pan with a multi-layer granite non-stick coating that requires minimal oil. Compatible with all hob types including induction. The ergonomic stay-cool handle stays comfortable even when the pan is screaming hot. Dishwasher safe.',
+            qualities:[{icon:'🪨',title:'Granite coat',desc:'5-layer non-stick, PFOA-free'},{icon:'🔥',title:'All hobs',desc:'Gas, electric & induction'},{icon:'🤚',title:'Stay-cool',desc:'Silicone-wrapped handle'},{icon:'🧽',title:'Easy clean',desc:'Dishwasher safe'}],
+            specs:[['Diameter','28 cm'],['Material','Forged aluminium + granite coating'],['Compatibility','All hobs incl. induction'],['Coating','5-layer PFOA-free non-stick'],['Oven safe','Up to 200°C'],['Warranty','2 years']]
+          },
+          { id:'h6', emoji:'🪴', name:'Bamboo Bathroom Organiser', desc:'7-piece set: soap dish, toothbrush holder, cotton jar, more.',
+            price:5900, oldPrice:11000, quality:'standard', discount:46,
+            fullDesc:'A complete bathroom counter set made from fast-growing sustainable bamboo. The 7-piece set coordinates perfectly and keeps your bathroom tidy. The bamboo is naturally water-resistant and antimicrobial — ideal for humid environments.',
+            qualities:[{icon:'🌿',title:'Sustainable',desc:'Fast-growing bamboo, eco-friendly'},{icon:'🦠',title:'Antimicrobial',desc:'Natural bamboo antibacterial properties'},{icon:'💧',title:'Water-resistant',desc:'Sealed surface finish'},{icon:'🎯',title:'Complete set',desc:'7 coordinated pieces'}],
+            specs:[['Material','Solid Moso bamboo'],['Set pieces','7: soap dish, toothbrush holder, cotton jar, q-tip jar, lotion tray, tissue holder, cup'],['Finish','Natural sealant'],['Care','Wipe with damp cloth'],['Origin','Sustainable bamboo farms']]
+          },
+        ]
+      },
+      beauty: {
+        emoji: '💄', name: 'Beauty', subtitle: 'Glow up without breaking the bank.',
+        products: [
+          { id:'b1', emoji:'💊', name:'Vitamin C Brightening Serum', desc:'20% Vitamin C + Hyaluronic Acid. Dermatologist tested. Dark spot corrector.',
+            price:5200, oldPrice:10500, quality:'premium', discount:50,
+            fullDesc:'A clinical-strength serum combining 20% L-Ascorbic Acid (stabilised Vitamin C) with Hyaluronic Acid and Vitamin E. Proven to reduce dark spots, even skin tone, and boost collagen production in 4 weeks. Dermatologist tested, suitable for all skin tones including melanin-rich skin.',
+            qualities:[{icon:'✨',title:'Brightening',desc:'Visible results in 4 weeks'},{icon:'💧',title:'Hydrating',desc:'Hyaluronic acid deep moisture'},{icon:'🩺',title:'Tested',desc:'Dermatologist tested & approved'},{icon:'🌍',title:'For us',desc:'Formulated for melanin-rich skin'}],
+            specs:[['Key actives','20% Vitamin C, HA, Vitamin E'],['pH','3.0–3.5 for maximum efficacy'],['Volume','30 ml'],['Skin types','All, incl. sensitive'],['Application','AM & PM, SPF in morning'],['Shelf life','12 months after opening']]
+          },
+          { id:'b2', emoji:'🧴', name:'Shea & Honey Body Lotion', desc:'Raw shea butter, raw honey, no parabens. 400 ml. Deep moisture.',
+            price:3800, oldPrice:7000, quality:'good', discount:46,
+            fullDesc:'A deeply nourishing body lotion made with unrefined Cameroonian shea butter and raw honey. Free from parabens, mineral oil, and artificial colours. Absorbs quickly without leaving a greasy residue. Clinically tested for skin hydration improvement of 72% over 24 hours.',
+            qualities:[{icon:'🌿',title:'Natural',desc:'No parabens or mineral oil'},{icon:'🍯',title:'Raw honey',desc:'Natural humectant, antibacterial'},{icon:'💧',title:'72h moisture',desc:'Clinically tested hydration'},{icon:'🐘',title:'Shea',desc:'Unrefined Cameroonian shea butter'}],
+            specs:[['Volume','400 ml'],['Key ingredients','Shea butter, honey, glycerin, Vitamin E'],['Free from','Parabens, mineral oil, artificial colour'],['Skin type','All skin types'],['Scent','Light honey-vanilla'],['Origin','Cameroon']]
+          },
+          { id:'b3', emoji:'💆', name:'Activated Charcoal Face Mask', desc:'Deep pore cleansing, removes excess oil. 10 single-use sachets.',
+            price:4500, oldPrice:8500, quality:'good', discount:47,
+            fullDesc:'A purifying peel-off mask with activated bamboo charcoal that draws out impurities from deep inside pores. Kaolin clay absorbs excess sebum while aloe vera soothes the skin after peeling. Each sachet is a single-use portion for hygiene. Dermatologist approved.',
+            qualities:[{icon:'🪨',title:'Deep cleanse',desc:'Activated bamboo charcoal'},{icon:'🌱',title:'Soothing',desc:'Aloe vera calms after peel'},{icon:'🧪',title:'Tested',desc:'Dermatologist approved formula'},{icon:'🎯',title:'Portion packs',desc:'10 hygienic single-use sachets'}],
+            specs:[['Type','Peel-off mask'],['Key actives','Activated charcoal, kaolin, aloe vera'],['Quantity','10 × 8 ml sachets'],['Skin types','Normal to oily'],['Use frequency','1–2 times per week'],['Shelf life','24 months']]
+          },
+          { id:'b4', emoji:'💅', name:'Nail Care Complete Kit', desc:'8-piece kit: base coat, top coat, cuticle oil, nail file, buffer, clippers.',
+            price:6200, oldPrice:12000, quality:'standard', discount:48,
+            fullDesc:'Everything you need for a professional-quality manicure at home. The kit includes a strengthening base coat, glossy top coat, cuticle oil with vitamin E, a crystal nail file, 4-way buffer block, and precision nail clippers. All stored in a compact zip pouch.',
+            qualities:[{icon:'💪',title:'Strengthening',desc:'Keratin-infused base coat'},{icon:'✨',title:'Glossy finish',desc:'Long-wear top coat formula'},{icon:'🌿',title:'Cuticle care',desc:'Jojoba & Vitamin E oil'},{icon:'👜',title:'Travel pouch',desc:'Everything in one zip bag'}],
+            specs:[['Pieces','8 items + zip pouch'],['Base coat','Strengthening keratin formula'],['Top coat','Chip-resistant, 7-day wear'],['File','Czech crystal glass file'],['Buffer','4-way 220/280 grit'],['Nail clippers','Stainless steel, sharp edge']]
+          },
+          { id:'b5', emoji:'🧼', name:'African Black Soap (500 g)', desc:'100% natural, handmade in Ghana. Treats acne, eczema, dry skin.',
+            price:2800, oldPrice:5500, quality:'good', discount:49,
+            fullDesc:'Raw African black soap sourced directly from Ghana, handmade using traditional methods passed down through generations. Made from plantain skin ash, cocoa pod ash, palm oil, and shea butter. Effective against acne, eczema, and hyperpigmentation. Suitable for face and body.',
+            qualities:[{icon:'🌿',title:'100% natural',desc:'No chemicals or preservatives'},{icon:'🏺',title:'Traditional',desc:'Handmade using ancestral methods'},{icon:'🌍',title:'Sourced ethically',desc:'Fair-trade certified from Ghana'},{icon:'💆',title:'Multi-use',desc:'Face, body, and hair safe'}],
+            specs:[['Weight','500 g'],['Origin','Ghana (fair-trade)'],['Ingredients','Plantain ash, cocoa ash, palm oil, shea'],['Suitable for','All skin types, face & body'],['Free from','Chemicals, preservatives, dyes'],['Shelf life','2 years']]
+          },
+          { id:'b6', emoji:'🌸', name:'Rose Water Toner Spray', desc:'Pure Bulgarian rose water, no alcohol. Balances pH and hydrates.',
+            price:3500, oldPrice:6500, quality:'premium', discount:46,
+            fullDesc:'Pure Bulgarian rose water distilled from hand-picked Damask roses. Works as a toner, setting spray, and midday refresher. Alcohol-free formulation maintains your skin\'s natural pH balance and locks in moisture after your serum. Dermatologist recommended for sensitive skin.',
+            qualities:[{icon:'🌹',title:'Pure rose water',desc:'Bulgarian Damask rose, single distilled'},{icon:'🚫',title:'Alcohol-free',desc:'Safe for sensitive skin'},{icon:'⚖️',title:'pH balance',desc:'Maintains skin\'s natural pH'},{icon:'🌬️',title:'Setting spray',desc:'Doubles as makeup setting mist'}],
+            specs:[['Volume','200 ml'],['Origin','Bulgaria'],['Rose variety','Damask (Rosa damascena)'],['Preservative','Natural (benzyl alcohol 0.5%)'],['Alcohol','None'],['Skin type','All, esp. sensitive']]
+          },
+        ]
+      },
+      groceries: {
+        emoji: '🍎', name: 'Groceries', subtitle: 'Fresh staples and pantry essentials delivered to your door.',
+        products: [
+          { id:'g1', emoji:'🥜', name:'Organic Groundnut Paste (1 kg)', desc:'100% stone-ground groundnuts, no additives. Perfect for ndolé and soups.',
+            price:3200, oldPrice:6000, quality:'premium', discount:47,
+            fullDesc:'Pure groundnut paste made from slow-roasted Cameroonian groundnuts ground on traditional stone mills. No added oil, salt, sugar, or preservatives. Perfect base for ndolé, koki, peanut soup, or spread on bread. Store in a cool place; stir before use.',
+            qualities:[{icon:'🌿',title:'Pure',desc:'100% groundnuts, no additives'},{icon:'🪨',title:'Stone-ground',desc:'Traditional cold-grinding method'},{icon:'🇨🇲',title:'Local',desc:'Sourced from Northern Cameroon'},{icon:'💪',title:'Protein-rich',desc:'28g protein per 100g serving'}],
+            specs:[['Weight','1 kg'],['Ingredients','100% groundnuts'],['Grinding','Stone cold-ground'],['Storage','Cool dry place; refrigerate after opening'],['Shelf life','6 months unopened'],['Origin','Northern Cameroon']]
+          },
+          { id:'g2', emoji:'🫙', name:'Premium Palm Oil (2 L)', desc:'Unrefined red palm oil, cold-pressed. Rich in Vitamin A and E.',
+            price:4500, oldPrice:8200, quality:'good', discount:45,
+            fullDesc:'Cold-pressed, unrefined red palm oil from small-scale family farmers in the South West Region. The deep red colour indicates high beta-carotene (Vitamin A precursor) content. No bleaching, no deodorising — full natural goodness. A kitchen staple for Cameroonian cuisine.',
+            qualities:[{icon:'❤️',title:'Vitamin A',desc:'High beta-carotene content'},{icon:'🌿',title:'Unrefined',desc:'Cold-pressed, no bleaching'},{icon:'👨‍👩‍👧',title:'Smallholder',desc:'Family farms, fair-trade'},{icon:'🍲',title:'Authentic',desc:'True taste for traditional dishes'}],
+            specs:[['Volume','2 litres'],['Type','Unrefined red palm oil'],['Process','Cold-pressed'],['Vitamin A','8,000 IU per 100 ml'],['Smoke point','235°C'],['Shelf life','18 months']]
+          },
+          { id:'g3', emoji:'☕', name:'Arabica Ground Coffee (500 g)', desc:'High-altitude Cameroonian Arabica. Medium roast. Fruity, smooth notes.',
+            price:6800, oldPrice:12500, quality:'premium', discount:46,
+            fullDesc:'Single-origin Arabica coffee grown at 1,500 m altitude in the Bamboutos Mountains. Hand-picked and sun-dried before medium roasting to highlight the natural fruity sweetness and smooth chocolatey finish. Ground fresh to order for maximum aroma.',
+            qualities:[{icon:'🏔️',title:'High altitude',desc:'1,500 m Bamboutos Mountains'},{icon:'☀️',title:'Sun-dried',desc:'Natural process preserves sweetness'},{icon:'🤚',title:'Hand-picked',desc:'Selective harvest, best cherries only'},{icon:'🎯',title:'Medium roast',desc:'Balanced, not bitter'}],
+            specs:[['Origin','Bamboutos Mountains, West Cameroon'],['Variety','Arabica (Bourbon & Typica)'],['Altitude','1,400 – 1,600 m'],['Process','Natural sun-dried'],['Roast','Medium'],['Grind','Espresso/filter (specify at checkout)']]
+          },
+          { id:'g4', emoji:'🌶️', name:'Mixed Spice Set (8 jars)', desc:'Cameroon pepper, bush pepper, njansang, country onion & more.',
+            price:5500, oldPrice:10000, quality:'good', discount:45,
+            fullDesc:'A curated collection of 8 essential Cameroonian spices in airtight glass jars. Includes Cameroon pepper, bush pepper, njansang, country onion, uda (grains of Selim), ehuru (African nutmeg), ogiri, and dried crayfish powder. The complete spice kit for any Cameroonian kitchen.',
+            qualities:[{icon:'🌿',title:'Sun-dried',desc:'Naturally preserved, no additives'},{icon:'🏺',title:'Glass jars',desc:'Airtight seal, preserves aroma'},{icon:'🎁',title:'Gift-ready',desc:'Beautiful gift box presentation'},{icon:'🇨🇲',title:'Authentic',desc:'Sourced from local Cameroonian farms'}],
+            specs:[['Pieces','8 × 50 g glass jars'],['Spices','Cameroon pepper, bush pepper, njansang, country onion, uda, ehuru, ogiri, crayfish powder'],['Preservatives','None'],['Shelf life','18 months'],['Packaging','Airtight glass jars']]
+          },
+          { id:'g5', emoji:'🍫', name:'Dark Chocolate Bar Set (6 × 100g)', desc:'72% Cameroonian cacao. Award-winning. Single-origin.',
+            price:8900, oldPrice:16000, quality:'premium', discount:44,
+            fullDesc:'Crafted from award-winning Cameroonian Forastero cacao, these 72% dark chocolate bars have earned international recognition for their depth of flavour — notes of red berry, earthy tobacco, and a long, clean finish. Bean-to-bar process, nothing artificial.',
+            qualities:[{icon:'🏆',title:'Award-winning',desc:'Salon du Chocolat 2024 Silver'},{icon:'🌍',title:'Single-origin',desc:'100% Cameroonian cacao'},{icon:'🍃',title:'Bean-to-bar',desc:'Full process controlled in-house'},{icon:'💚',title:'Clean label',desc:'No soy lecithin or artificial anything'}],
+            specs:[['Cacao content','72%'],['Cacao variety','Forastero (Cameroon)'],['Ingredients','Cacao mass, cane sugar, cacao butter'],['Weight','6 × 100 g bars'],['Shelf life','18 months'],['Storage','Cool, dry, away from light']]
+          },
+          { id:'g6', emoji:'🍵', name:'Bissap Hibiscus Tea (200 g)', desc:'Dried hibiscus flowers, unprocessed. Naturally tangy and ruby-red.',
+            price:2100, oldPrice:4000, quality:'standard', discount:48,
+            fullDesc:'Sun-dried Hibiscus sabdariffa flowers sourced from the North Region of Cameroon. Brew as a hot tea or steep cold for 4 hours for a stunning ruby-red iced drink. Naturally rich in Vitamin C and antioxidants, with a pleasantly tart cranberry-like flavour.',
+            qualities:[{icon:'❤️',title:'Antioxidants',desc:'High in polyphenols & Vitamin C'},{icon:'☀️',title:'Sun-dried',desc:'No artificial drying or additives'},{icon:'🌡️',title:'Hot or cold',desc:'Brew hot or cold-steep'},{icon:'🌿',title:'Unprocessed',desc:'Whole dried calyces'}],
+            specs:[['Weight','200 g'],['Variety','Hibiscus sabdariffa'],['Origin','North Region, Cameroon'],['Preparation','5 g per cup, 90°C, 5 min'],['Additives','None'],['Shelf life','24 months']]
+          },
+        ]
+      },
+      sports: {
+        emoji: '🏋️', name: 'Sports', subtitle: 'Gear up, work out, perform better — for less.',
+        products: [
+          { id:'s1', emoji:'🏋️', name:'Adjustable Dumbbell Set (2 × 20 kg)', desc:'Quick-select dial, 12 weight settings. Replaces 12 pairs of dumbbells.',
+            price:89000, oldPrice:160000, quality:'premium', discount:44,
+            fullDesc:'A professional-grade adjustable dumbbell system with a single turn-dial selector that adjusts from 2 kg to 20 kg in 1.5 kg increments. Replaces 12 pairs of fixed dumbbells, saving you significant space. The secure locking mechanism ensures safe weight transitions.',
+            qualities:[{icon:'⚡',title:'Quick select',desc:'Change weight in under 5 seconds'},{icon:'🏠',title:'Space saving',desc:'Replaces 12 pairs of dumbbells'},{icon:'🔒',title:'Safe locking',desc:'Secure weight retention system'},{icon:'💪',title:'Range',desc:'2 kg to 20 kg, 12 settings'}],
+            specs:[['Weight range','2 – 20 kg per dumbbell'],['Increments','1.5 kg per step'],['Settings','12 per dumbbell'],['Material','Chrome-plated iron plates'],['Handle','Contoured rubber grip'],['Warranty','2 years']]
+          },
+          { id:'s2', emoji:'🧘', name:'Professional Yoga Mat (6 mm)', desc:'Non-slip, alignment lines, carrying strap included. 183 × 61 cm.',
+            price:12500, oldPrice:23000, quality:'good', discount:46,
+            fullDesc:'A high-density 6 mm TPE yoga mat with deep alignment lines to guide your practice. The dual-texture surface — smooth on top, anti-slip on the bottom — stays firm on any floor surface. Closed-cell construction prevents bacteria and sweat absorption. Includes a carrying strap.',
+            qualities:[{icon:'🎯',title:'Alignment lines',desc:'Visual guides for perfect posture'},{icon:'🛡️',title:'Anti-slip',desc:'Both surfaces, even when sweaty'},{icon:'🦠',title:'Hygienic',desc:'Closed-cell, no sweat absorption'},{icon:'🌿',title:'Eco-TPE',desc:'Free of PVC, latex, and phthalates'}],
+            specs:[['Dimensions','183 × 61 cm'],['Thickness','6 mm'],['Material','Eco TPE (no PVC, no latex)'],['Weight','1.1 kg'],['Texture','Dual-texture top & bottom'],['Includes','Carrying strap']]
+          },
+          { id:'s3', emoji:'⚽', name:'Match Football (Size 5)', desc:'FIFA-approved construction, machine-stitched, all-weather.',
+            price:8900, oldPrice:16500, quality:'good', discount:46,
+            fullDesc:'A match-quality football built to FIFA specifications for consistent flight and predictable bounce. The 32-panel machine-stitched polyurethane cover is water-resistant for all-weather play. Latex bladder for responsive touch and long-lasting air retention.',
+            qualities:[{icon:'🏅',title:'FIFA spec',desc:'FIFA-approved construction standards'},{icon:'🌧️',title:'All-weather',desc:'Water-resistant PU cover'},{icon:'🎯',title:'True flight',desc:'Consistent aerodynamic performance'},{icon:'💨',title:'Air retention',desc:'Latex bladder, holds pressure longer'}],
+            specs:[['Size','5 (international standard)'],['Cover','32-panel polyurethane (PU)'],['Stitching','Machine stitched, 5-layer'],['Bladder','Natural latex'],['Certification','FIFA Basic'],['Recommended pressure','0.6 – 1.1 bar']]
+          },
+          { id:'s4', emoji:'🎽', name:'Compression Running Shorts', desc:'4-way stretch, moisture-wicking, reflective trim. With phone pocket.',
+            price:6800, oldPrice:13000, quality:'good', discount:48,
+            fullDesc:'Performance-grade compression shorts designed for the Cameroonian climate. The 4-way stretch fabric moves with you while the moisture-wicking technology pulls sweat away from your skin. Reflective trim improves visibility during evening runs. Deep phone pocket on the inner waistband.',
+            qualities:[{icon:'💨',title:'Moisture-wicking',desc:'Keeps you dry even in humidity'},{icon:'🔄',title:'4-way stretch',desc:'Full range of motion'},{icon:'🌙',title:'Night safety',desc:'360° reflective trim'},{icon:'📱',title:'Phone pocket',desc:'Inner waistband pocket, fits most phones'}],
+            specs:[['Material','82% Polyester, 18% Elastane'],['Length','7" (17.5 cm) inseam'],['Waistband','3.5 cm elastic + drawcord'],['Pocket','Inner phone pocket, zip'],['Care','Machine wash 30°C, do not tumble dry'],['Sizes','XS · S · M · L · XL · 2XL']]
+          },
+          { id:'s5', emoji:'🏸', name:'Badminton Racket + Shuttlecock Set', desc:'2 rackets + 6 feather shuttlecocks + net + carry bag.',
+            price:14500, oldPrice:27000, quality:'standard', discount:46,
+            fullDesc:'A complete badminton set for backyard or park play. The two aluminium-frame rackets are pre-strung at competition tension. Six feather shuttlecocks fly true and consistently. The portable net sets up in minutes with ground stakes, and everything packs into the included carry bag.',
+            qualities:[{icon:'🎯',title:'Pre-strung',desc:'Competition tension, ready to play'},{icon:'🌿',title:'Feather shuttles',desc:'True flight vs synthetic alternatives'},{icon:'⚡',title:'Quick setup',desc:'Net with stakes, up in 5 minutes'},{icon:'👜',title:'Complete kit',desc:'Everything in one carry bag'}],
+            specs:[['Rackets','2 × aluminium frame, grip size G4'],['Stringing','Pre-strung at 22 lbs'],['Shuttlecocks','6 × natural feather, speed 76'],['Net','Portable with ground stakes, 6.1 m wide'],['Carry bag','Included'],['Suitable for','Recreational to intermediate']]
+          },
+          { id:'s6', emoji:'💧', name:'Insulated Water Bottle (1 L)', desc:'24h cold / 12h hot, 316 stainless steel, leak-proof lid.',
+            price:7200, oldPrice:13500, quality:'good', discount:47,
+            fullDesc:'A double-wall vacuum-insulated water bottle that keeps cold drinks cold for 24 hours and hot drinks hot for 12 hours. Made from food-grade 316 stainless steel — the same grade used in medical equipment. The BPA-free lid seals completely, no leaks even upside down.',
+            qualities:[{icon:'❄️',title:'24h cold',desc:'Double-wall vacuum insulation'},{icon:'♨️',title:'12h hot',desc:'Keeps tea & coffee warm all day'},{icon:'🔒',title:'Leak-proof',desc:'100% sealed lid, upside-down safe'},{icon:'🥗',title:'Food safe',desc:'316 medical-grade stainless steel'}],
+            specs:[['Capacity','1,000 ml (1 litre)'],['Material','316 stainless steel, BPA-free lid'],['Insulation','Double-wall vacuum'],['Cold retention','24 hours'],['Hot retention','12 hours'],['Lid type','Wide-mouth flip cap with straw'],['Weight','340 g']]
+          },
+        ]
+      }
+    };
+
+    // ══════════ STATE ══════════
+    let cart = [];
+    let currentCategory = null;
+    let currentFilter = 'all';
+    let inspectProduct = null;
+
+    // ══════════ FORMAT PRICE ══════════
+    function fmt(n) {
+      return n.toLocaleString('fr-CM') + ' FCFA';
+    }
+
+    // ══════════ PAGE NAVIGATION ══════════
+    function showPage(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      window.scrollTo(0, 0);
+      if (page === 'cart') renderCart();
+    }
+
+    function scrollToSection(id) {
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 50);
+    }
+
+    // ══════════ CATEGORY ══════════
+    function openCategory(key) {
+      currentCategory = key;
+      currentFilter = 'all';
+      const cat = CATEGORIES[key];
+      document.getElementById('catPageEmoji').textContent = cat.emoji;
+      document.getElementById('catPageTitle').textContent = cat.name;
+      document.getElementById('catPageSubtitle').textContent = cat.subtitle;
+      // reset chips
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.chip')[0].classList.add('active');
+      renderProducts(cat.products);
+      showPage('category');
+    }
+
+    function filterProducts(type, btn) {
+      currentFilter = type;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      const prods = CATEGORIES[currentCategory].products;
+      const filtered = type === 'all' ? prods : prods.filter(p => p.quality === type);
+      renderProducts(filtered);
+    }
+
+    function renderProducts(products) {
+      const grid = document.getElementById('productsGrid');
+      if (products.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--ink-soft);">No products in this filter. Try another.</div>`;
+        return;
+      }
+      grid.innerHTML = products.map(p => {
+        const inCart = cart.some(c => c.id === p.id);
+        const badgeClass = p.quality === 'premium' ? 'badge-premium' : p.quality === 'good' ? 'badge-good' : 'badge-standard';
+        const badgeLabel = p.quality === 'premium' ? 'Premium' : p.quality === 'good' ? 'Good Value' : 'Standard';
+        return `
+        <div class="product-card">
+          <div class="product-img">
+            <span>${p.emoji}</span>
+            <span class="product-discount">-${p.discount}%</span>
+            <span class="product-quality-badge ${badgeClass}">${badgeLabel}</span>
+          </div>
+          <div class="product-body">
+            <div class="product-name">${p.name}</div>
+            <div class="product-short-desc">${p.desc}</div>
+            <div class="product-pricing">
+              <span class="product-price-new">${fmt(p.price)}</span>
+              <span class="product-price-old">${fmt(p.oldPrice)}</span>
+            </div>
+            <div class="product-actions">
+              <button class="btn-inspect" onclick="openModal('${p.id}')">Inspect</button>
+              <button class="btn-add-cart ${inCart ? 'added' : ''}" id="addBtn-${p.id}" onclick="addToCart('${p.id}', this)">
+                ${inCart ? '✓ Added' : '+ Cart'}
+              </button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // ══════════ MODAL ══════════
+    function openModal(productId) {
+      // Find product across all categories
+      let product = null;
+      for (const cat of Object.values(CATEGORIES)) {
+        const found = cat.products.find(p => p.id === productId);
+        if (found) { product = found; break; }
+      }
+      if (!product) return;
+      inspectProduct = product;
+
+      document.getElementById('modalEmoji').textContent = product.emoji;
+      document.getElementById('modalCat').textContent = CATEGORIES[currentCategory]?.name || '';
+      document.getElementById('modalTitle').textContent = product.name;
+      document.getElementById('modalPriceNew').textContent = fmt(product.price);
+      document.getElementById('modalPriceOld').textContent = fmt(product.oldPrice);
+      document.getElementById('modalDiscountTag').textContent = '-' + product.discount + '%';
+      document.getElementById('modalDesc').textContent = product.fullDesc;
+
+      // Quality grid
+      document.getElementById('modalQualityGrid').innerHTML = product.qualities.map(q => `
+        <div class="quality-item">
+          <span class="quality-icon">${q.icon}</span>
+          <div>
+            <div class="quality-item-title">${q.title}</div>
+            <div class="quality-item-desc">${q.desc}</div>
+          </div>
+        </div>
+      `).join('');
+
+      // Specs table
+      document.getElementById('modalSpecs').innerHTML = product.specs.map(s => `
+        <tr><td>${s[0]}</td><td>${s[1]}</td></tr>
+      `).join('');
+
+      // Add to cart button state
+      const inCart = cart.some(c => c.id === product.id);
+      const addBtn = document.getElementById('modalAddCart');
+      addBtn.textContent = inCart ? '✓ Already in Cart' : '🛒 Add to Cart';
+      addBtn.classList.toggle('added', inCart);
+
+      document.getElementById('modalOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(e) {
+      if (e.target === document.getElementById('modalOverlay')) {
+        closeModalBtn();
+      }
+    }
+    function closeModalBtn() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function addToCartFromModal() {
+      if (!inspectProduct) return;
+      addToCart(inspectProduct.id, document.getElementById('modalAddCart'));
+    }
+
+    // ══════════ CART ══════════
+    function addToCart(productId, btn) {
+      let product = null;
+      for (const cat of Object.values(CATEGORIES)) {
+        const found = cat.products.find(p => p.id === productId);
+        if (found) { product = found; break; }
+      }
+      if (!product) return;
+
+      const existing = cart.find(c => c.id === productId);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      // Update button
+      if (btn) {
+        btn.textContent = '✓ Added';
+        btn.classList.add('added');
+      }
+
+      // Also update the card button if in product grid
+      const gridBtn = document.getElementById('addBtn-' + productId);
+      if (gridBtn) { gridBtn.textContent = '✓ Added'; gridBtn.classList.add('added'); }
+
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const total = cart.reduce((s, c) => s + c.qty, 0);
+      const badge = document.getElementById('cartBadge');
+      badge.textContent = total;
+      badge.classList.add('bump');
+      setTimeout(() => badge.classList.remove('bump'), 300);
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(c => c.id !== productId);
+      updateCartBadge();
+      renderCart();
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find(c => c.id === productId);
+      if (!item) return;
+      item.qty = Math.max(1, item.qty + delta);
+      renderCart();
+      updateCartBadge();
+    }
+
+    function renderCart() {
+      const list = document.getElementById('cartItemsList');
+      const countEl = document.getElementById('cartItemCount');
+
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div class="cart-empty">
+            <div class="cart-empty-emoji">🛒</div>
+            <h3>Your cart is empty</h3>
+            <p>Browse categories and add products you love.</p>
+            <button class="btn-primary" onclick="showPage('home'); scrollToSection('categories');">Browse Categories</button>
+          </div>`;
+        countEl.textContent = '0 items in your cart';
+        document.getElementById('summarySubtotal').textContent = '0 FCFA';
+        document.getElementById('summaryDelivery').textContent = '—';
+        document.getElementById('summaryDiscount').textContent = '—';
+        document.getElementById('summaryTotal').textContent = '0 FCFA';
+        document.getElementById('checkoutBtn').disabled = true;
+        return;
+      }
+
+      countEl.textContent = cart.reduce((s,c) => s+c.qty, 0) + ' item(s) in your cart';
+      document.getElementById('checkoutBtn').disabled = false;
+
+      list.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-emoji">${item.emoji}</div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-cat">${getCategoryName(item.id)}</div>
+            <div class="cart-item-price">${fmt(item.price * item.qty)}</div>
+          </div>
+          <div class="cart-item-controls">
+            <div class="qty-control">
+              <button class="qty-btn" onclick="changeQty('${item.id}', -1)">−</button>
+              <span class="qty-num">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty('${item.id}', +1)">+</button>
+            </div>
+            <button class="remove-btn" onclick="removeFromCart('${item.id}')">Remove</button>
+          </div>
+        </div>
+      `).join('');
+
+      // Summary
+      const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      const savedTotal = cart.reduce((s, c) => s + (c.oldPrice - c.price) * c.qty, 0);
+      const delivery = subtotal >= 9000 ? 0 : 1500;
+      const total = subtotal + delivery;
+
+      document.getElementById('summarySubtotal').textContent = fmt(subtotal);
+      document.getElementById('summaryDelivery').textContent = delivery === 0 ? 'FREE 🎉' : fmt(delivery);
+      document.getElementById('summaryDiscount').textContent = '-' + fmt(savedTotal);
+      document.getElementById('summaryTotal').textContent = fmt(total);
+    }
+
+    function getCategoryName(productId) {
+      for (const [key, cat] of Object.entries(CATEGORIES)) {
+        if (cat.products.find(p => p.id === productId)) return cat.name;
+      }
+      return '';
+    }
+
+    function handleCheckout() {
+      alert('🎉 Order placed! Thank you for shopping with BuyCheap.\nYour items will be delivered in 3-5 business days.\n\nTotal: ' + document.getElementById('summaryTotal').textContent);
+    }
+
+    // ══════════ HOT DEALS (from data) ══════════
+    function renderHotDeals() {
+      const deals = [
+        CATEGORIES.electronics.products[0],
+        CATEGORIES.fashion.products[1],
+        CATEGORIES.home.products[0],
+        CATEGORIES.beauty.products[0],
+      ];
+      document.getElementById('hotDeals').innerHTML = deals.map(p => `
+        <div class="deal-card">
+          <div class="deal-img">
+            ${p.emoji}<span class="deal-badge">-${p.discount}%</span>
+          </div>
+          <div class="deal-body">
+            <div class="deal-cat">${getCategoryName(p.id)}</div>
+            <div class="deal-name">${p.name}</div>
+            <div class="deal-pricing">
+              <span class="price-new">${fmt(p.price)}</span>
+              <span class="price-old">${fmt(p.oldPrice)}</span>
+            </div>
+            <button class="add-to-cart" onclick="addToCartDeal('${p.id}', this)">Add to Cart</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCartDeal(productId, btn) {
+      addToCart(productId, null);
+      btn.textContent = '✓ Added!';
+      btn.style.background = 'var(--green)';
+      setTimeout(() => {
+        btn.textContent = 'Add to Cart';
+        btn.style.background = '';
+      }, 1800);
+    }
+
+    // ══════════ NAV ══════════
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // ══════════ INIT ══════════
+    renderHotDeals();
+  </script>
+</body>
+</html>
